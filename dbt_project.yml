@@ -23,4 +23,4 @@ seeds:
     value_sets:
       pharmacy:
         pharmacy__rxnorm_generic_available:
-          +post-hook: "{{ the_tuva_project.load_versioned_seed('value_sets','pharmacy__rxnorm_generic_available.csv') }}"
+          +post-hook: "{{ the_tuva_project.load_seed(the_tuva_project.get_seed_bucket('value_sets') ~ '/data-marts/pharmacy/' ~ var('pharmacy_seed_version', '1.0.0'), 'pharmacy__rxnorm_generic_available.csv', true, true, true) }}"
